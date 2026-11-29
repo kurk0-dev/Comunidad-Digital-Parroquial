@@ -3,7 +3,7 @@
  * Title: Página de Comunidad
  * Slug: cds/pagina-comunidad
  * Categories: cds-paginas
- * Description: Próximos eventos (fiesta del Divino Niño y Santo Rosario), últimas publicaciones de Instagram, eventos pasados con sus fotos (viernes y carrusel), testimonios y redes.
+ * Description: Próximos eventos (fiesta del Divino Niño y Santo Rosario), primera entrega de donaciones, últimas publicaciones de Instagram, eventos pasados con sus fotos (viernes y carrusel), testimonios y redes.
  * Inserter: yes
  *
  * @package cds
@@ -11,6 +11,9 @@
 
 $cds_img = static function ( $f ) {
 	return esc_url( get_theme_file_uri( 'assets/img/' . $f ) );
+};
+$cds_url = static function ( $slug ) {
+	return esc_url( home_url( '/' . $slug . '/' ) );
 };
 
 // Una foto por viernes. No se sabe qué foto corresponde a cada viernes: son las que eligió el grupo.
@@ -106,6 +109,36 @@ $cds_fotos = array(
 <!-- wp:heading {"className":"cds-seccion"} -->
 <h2 class="wp-block-heading cds-seccion">Lo que ya vivimos</h2>
 <!-- /wp:heading -->
+
+<!-- wp:group {"className":"is-style-tarjeta cds-seccion-corta"} -->
+<div class="wp-block-group is-style-tarjeta cds-seccion-corta"><!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cds-foto-redonda"} -->
+<figure class="wp-block-image size-full cds-foto-redonda"><img src="<?php echo $cds_img( 'entrega/entrega-grupo.webp' ); ?>" alt="Voluntarios y miembros del grupo de oración junto a la mesa con las donaciones, frente al mural de la capilla"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:paragraph {"className":"cds-sobretitulo"} -->
+<p class="cds-sobretitulo">Sábado 28 de noviembre · Capilla Divino Niño</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Primera entrega de la campaña de Navidad</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Llevamos a la capilla los víveres, panetones y artículos de aseo que reunimos entre todos. Hubo oración, abrazos y mucha gratitud.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo $cds_url( 'donaciones' ); ?>#primera-entrega">Ver fotos y video</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-tarjeta"} -->
 <div class="wp-block-group is-style-tarjeta"><!-- wp:columns {"verticalAlignment":"center"} -->

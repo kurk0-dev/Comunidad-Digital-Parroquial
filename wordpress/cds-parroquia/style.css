@@ -3,7 +3,7 @@ Theme Name: Comunidad Digital y Solidaria
 Theme URI: https://github.com/kurk0-dev/Comunidad-Digital-Parroquial
 Author: Grupo 3 — Universidad de Lima
 Description: Tema de bloques del Grupo de Oración Divino Niño Jesús (Renovación Carismática Católica, Diócesis de Chosica, Zona 3), que se reúne en la Capilla Divino Niño. Pensado para que el grupo actualice la web solo: todo se edita desde el editor de WordPress. Incluye bot de preguntas frecuentes, contador de donaciones conectado a Google Sheets, mapa, códigos QR y galerías en carrusel. Sin plugins obligatorios.
-Version: 1.9.0
+Version: 1.10.0
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 8.0
@@ -886,3 +886,105 @@ body {
 }
 .cds-donar__gracias p { margin: 0; }
 .cds-donar__gracias-titulo { font-size: 1.25rem; font-weight: 700; color: var(--wp--preset--color--verde); }
+
+/* --- Primera entrega de donaciones (página Donaciones y tarjeta en Comunidad) --
+   Aviso bajo la barra, foto grupal, mosaico de 5 momentos, video y carrusel.
+   Sin animaciones: el público son adultos mayores con celulares sencillos. */
+.cds-aviso-entrega {
+	gap: 1rem;
+	margin-top: 1.25rem;
+	border-left: 4px solid var(--wp--preset--color--primario);
+}
+.cds-aviso-entrega .wp-block-image { margin: 0; flex-shrink: 0; }
+.cds-aviso-entrega .wp-block-image img { width: 112px; height: 84px; object-fit: cover; border-radius: 8px; }
+.cds-aviso-entrega p { margin: 0; }
+.cds-aviso-entrega p + p { margin-top: .25rem; }
+.cds-aviso-entrega__enlace a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 420px) { .cds-aviso-entrega .wp-block-image img { width: 76px; height: 76px; } }
+
+.cds-entrega__intro { max-width: 62ch; font-size: 1.125rem; }
+.cds-entrega__portada { margin: 1.5rem 0 0; }
+.cds-entrega__portada img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(42, 31, 29, .07), 0 12px 32px rgba(42, 31, 29, .12);
+}
+.cds-entrega__portada figcaption { margin-top: .6rem; color: var(--wp--preset--color--texto-suave); font-size: .95rem; text-align: left; }
+
+/* Mosaico: celular en 2 columnas (la foto vertical ocupa dos filas);
+   desde tableta, 4 columnas con la vertical al centro. */
+.wp-block-gallery.cds-mosaico.has-nested-images {
+	display: grid !important;
+	grid-template-columns: 1fr 1fr;
+	grid-template-areas: "a a" "b c" "b d" "e e";
+	grid-auto-rows: 12.5rem;
+	gap: 1rem .75rem;
+	margin-top: .75rem;
+}
+.wp-block-gallery.cds-mosaico.has-nested-images figure.wp-block-image {
+	width: auto !important;
+	margin: 0 !important;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.wp-block-gallery.cds-mosaico.has-nested-images figure.wp-block-image::before { content: none !important; }
+.wp-block-gallery.cds-mosaico.has-nested-images figure.wp-block-image img {
+	flex: 1 1 auto !important;
+	min-height: 0;
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover;
+	border-radius: 12px;
+}
+.wp-block-gallery.cds-mosaico.has-nested-images figure.wp-block-image figcaption {
+	position: static !important;
+	flex: none;
+	max-height: none;
+	overflow: visible;
+	margin: 0;
+	padding: .45rem .1rem 0;
+	background: none;
+	color: var(--wp--preset--color--texto);
+	text-shadow: none;
+	text-align: left;
+	font-size: .95rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+.cds-mosaico figure:nth-child(1) { grid-area: a; }
+.cds-mosaico figure:nth-child(2) { grid-area: b; }
+.cds-mosaico figure:nth-child(3) { grid-area: c; }
+.cds-mosaico figure:nth-child(4) { grid-area: d; }
+.cds-mosaico figure:nth-child(5) { grid-area: e; }
+@media (min-width: 760px) {
+	.wp-block-gallery.cds-mosaico.has-nested-images {
+		grid-template-columns: repeat(4, 1fr);
+		grid-template-areas: "a a b c" "d d b e";
+		grid-auto-rows: 16rem;
+		gap: 1.25rem 1rem;
+	}
+}
+
+.cds-entrega__video { margin-top: 2rem; }
+.cds-entrega__video .wp-block-video { margin: 0; }
+.cds-entrega__video video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: 10px;
+	background: var(--wp--preset--color--texto);
+}
+
+.cds-entrega__cierre {
+	margin-top: 2rem;
+	padding: 1.5rem;
+	border-radius: 12px;
+	background: rgba(246, 197, 38, .2);
+	border: 1px solid rgba(246, 197, 38, .55);
+}
+.cds-entrega__cierre > :first-child { margin-top: 0; }
+
+.cds-seccion-corta { margin-bottom: 1.5rem; }
