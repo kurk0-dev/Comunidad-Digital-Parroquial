@@ -249,9 +249,9 @@ cuando el repo esté conectado (Add New Project → Import → Framework Preset:
 - [ ] Los 7 temas del seminario (uno se ve en las fotos: "El pecado y sus consecuencias") y fecha del próximo.
 - [ ] Relación Capilla Divino Niño ↔ Parroquia San Francisco Javier; ¿la catequesis aplica?
 - [x] Horarios de misa: capilla domingo 10:00 a. m.; Parroquia San Francisco Javier domingo 8:00 a. m. y 7:00 p. m., entre semana 7:00 p. m. (página Misas).
-- [ ] Confesiones y servicios de la capilla (la página Servicios sigue con "Por confirmar").
+- [ ] Horarios reales de bautizo, confesión, matrimonio y consejería: la página Servicios muestra solo requisitos generales y manda a la parroquia o a Contacto (sin horarios inventados).
 - [ ] Testimonios reales con permiso: los 4 de Comunidad son inventados y ya no llevan la etiqueta.
-- [x] Primera entrega (28/11/2026) publicada en Donaciones (#primera-entrega) y en Comunidad: 14 fotos en `assets/img/entrega/` (rostro del niño de la foto grupal difuminado) y video de 37 s en `assets/video/` (sin el niño).
+- [x] Primera entrega (viernes 27/11/2026) publicada en Donaciones (#primera-entrega) y en Comunidad: 14 fotos en `assets/img/entrega/` (rostro del niño de la foto grupal difuminado) y video de 37 s en `assets/video/` (sin el niño).
 - [ ] Lista real de la campaña de Navidad (productos, metas, lo que no se recibe, horarios de entrega).
 - [ ] Historia del grupo, misión oficial (la actual es provisional) y servidores con permiso.
 - [ ] Criterio sobre fotos de niños.

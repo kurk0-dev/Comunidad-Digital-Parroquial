@@ -3,7 +3,7 @@
  * Title: Página de Servicios y catequesis
  * Slug: cds/pagina-servicios
  * Categories: cds-paginas
- * Description: Catequesis de iniciación cristiana (datos del afiche oficial) y servicios de la capilla con requisitos.
+ * Description: Catequesis de iniciación cristiana (datos del afiche oficial) y requisitos generales de bautizo, confesión, matrimonio y consejería.
  * Inserter: yes
  *
  * @package cds
@@ -27,8 +27,8 @@
 <p class="cds-sobretitulo">¡Iniciamos las inscripciones!</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"className":"is-style-por-confirmar"} -->
-<h2 class="wp-block-heading is-style-por-confirmar">Catequesis de iniciación cristiana</h2>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Catequesis de iniciación cristiana</h2>
 <!-- /wp:heading -->
 
 <!-- wp:columns -->
@@ -54,14 +54,14 @@
 <!-- /wp:columns -->
 
 <!-- wp:paragraph -->
-<p><strong>Informes e inscripciones:</strong> martes a viernes, de 7:00 p. m. a 9:00 p. m. Lugar de inscripción por confirmar.</p>
+<p><strong>Informes e inscripciones:</strong> martes a viernes, de 7:00 p. m. a 9:00 p. m.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"cds-seccion","layout":{"type":"grid","minimumColumnWidth":"16rem"}} -->
-<div class="wp-block-group cds-seccion"><!-- wp:group {"className":"is-style-tarjeta cds-servicio cds-servicio--bautizo"} -->
-<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--bautizo"><!-- wp:heading {"level":3,"className":"is-style-por-confirmar"} -->
-<h3 class="wp-block-heading is-style-por-confirmar">Bautizo</h3>
+<!-- wp:group {"className":"cds-seccion cds-servicios","layout":{"type":"grid","minimumColumnWidth":"12rem"}} -->
+<div class="wp-block-group cds-seccion cds-servicios"><!-- wp:group {"className":"is-style-tarjeta cds-servicio cds-servicio--bautizo"} -->
+<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--bautizo"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Bautizo</h3>
 <!-- /wp:heading -->
 
 <!-- wp:list -->
@@ -70,40 +70,76 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Copia del DNI de los padres</li>
+<li>DNI de los padres y de los padrinos</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Padrinos confirmados</li>
+<li>Padrinos bautizados y confirmados</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Charla prebautismal</li>
+<li>Charla prebautismal para padres y padrinos</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
-<p>Ceremonias: sábados 4:00 p. m. Inscripciones: lunes a viernes por la mañana.</p>
+<p>La fecha de la ceremonia se separa en la parroquia.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-tarjeta cds-servicio cds-servicio--confesion"} -->
-<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--confesion"><!-- wp:heading {"level":3,"className":"is-style-por-confirmar"} -->
-<h3 class="wp-block-heading is-style-por-confirmar">Confesiones</h3>
+<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--confesion"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Confesiones</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Media hora antes de cada misa, y sábados de 5:00 p. m. a 6:30 p. m.</p>
+<p>Acércate al sacerdote antes o después de la misa y pídele confesarte.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Los horarios de misa están en la página <a href="<?php echo esc_url( home_url( '/misas/' ) ); ?>">Misas</a>.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tarjeta cds-servicio cds-servicio--matrimonio"} -->
+<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--matrimonio"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Matrimonio</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Partida de bautismo de los novios</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>DNI de los novios</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Charlas prematrimoniales</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Dos testigos con su DNI</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Inicia el trámite en la parroquia con algunos meses de anticipación.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-tarjeta cds-servicio cds-servicio--consejeria"} -->
-<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--consejeria"><!-- wp:heading {"level":3,"className":"is-style-por-confirmar"} -->
-<h3 class="wp-block-heading is-style-por-confirmar">Consejería y acompañamiento</h3>
+<div class="wp-block-group is-style-tarjeta cds-servicio cds-servicio--consejeria"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Consejería y acompañamiento</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Con cita previa. Jueves de 4:00 p. m. a 7:00 p. m.</p>
+<p>Si pasas por un momento difícil, no estás solo. Escríbenos y coordinamos una conversación.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Ir a Contacto</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

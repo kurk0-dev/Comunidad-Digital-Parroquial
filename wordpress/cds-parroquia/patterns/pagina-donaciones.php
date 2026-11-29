@@ -9,7 +9,7 @@
  * @package cds
  */
 
-// Primera entrega (sábado 28 de noviembre de 2026). Fotos con permiso del grupo,
+// Primera entrega (viernes 27 de noviembre de 2026). Fotos con permiso del grupo,
 // sin datos de ubicación; el rostro del niño de la foto grupal va difuminado.
 $cds_e     = static function ( $f ) {
 	return esc_url( get_theme_file_uri( 'assets/img/entrega/' . $f ) );
@@ -33,7 +33,7 @@ $cds_mas = array(
 	array( 'entrega-donativos.webp', 'Un voluntario entrega un paquete a un servidor y a una señora del grupo', 'La entrega' ),
 	array( 'entrega-saludo.webp', 'Una voluntaria saluda con un beso a una señora del grupo', 'El saludo de la paz' ),
 	array( 'entrega-encuentro.webp', 'Un voluntario abraza a una señora mientras el grupo conversa', 'Encuentro con el grupo' ),
-	array( 'entrega-equipo.webp', 'Los cinco voluntarios posan frente a la puerta de madera de la iglesia', 'El equipo de voluntarios' ),
+	array( 'entrega-equipo.webp', 'Los cinco voluntarios posan frente a la puerta de madera de la iglesia', 'El equipo de entrega de donaciones' ),
 	array( 'entrega-altar.webp', 'Los voluntarios frente al altar adornado con flores', 'Al terminar, frente al altar' ),
 );
 ?>
@@ -60,7 +60,7 @@ $cds_mas = array(
 
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group"><!-- wp:paragraph -->
-<p><strong>¡Ya hicimos la primera entrega!</strong> El sábado 28 de noviembre llevamos tus donaciones a la capilla.</p>
+<p><strong>¡Ya hicimos la primera entrega!</strong> El viernes 27 de noviembre llevamos tus donaciones a la capilla.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"cds-aviso-entrega__enlace"} -->
@@ -80,7 +80,7 @@ $cds_mas = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Antes de venir, comunícate con el coordinador del grupo de oración al <strong><a href="tel:+51940580505">940 580 505</a></strong>. Él te espera en la iglesia para recibir tu donación. La jornada principal se realizará a más tardar el 15 de noviembre.</p>
+<p>Antes de venir, comunícate con el coordinador del grupo de oración al <strong><a href="tel:+51940580505">940 580 505</a></strong>. Él te espera en la iglesia para recibir tu donación.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -135,7 +135,7 @@ $cds_mas = array(
 
 <!-- wp:group {"anchor":"primera-entrega","className":"cds-seccion cds-entrega"} -->
 <div id="primera-entrega" class="wp-block-group cds-seccion cds-entrega"><!-- wp:paragraph {"className":"cds-sobretitulo"} -->
-<p class="cds-sobretitulo">Sábado 28 de noviembre · Capilla Divino Niño</p>
+<p class="cds-sobretitulo">Viernes 27 de noviembre · Capilla Divino Niño</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"className":"is-style-con-filete"} -->
@@ -143,11 +143,11 @@ $cds_mas = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"cds-entrega__intro"} -->
-<p class="cds-entrega__intro">Un grupo de voluntarios llevó a la capilla los víveres, panetones y artículos de aseo que reunimos entre todos. Los recibimos juntos, con una oración y muchos abrazos. ¡Gracias por hacerlo posible!</p>
+<p class="cds-entrega__intro">Llevamos a la capilla los víveres, panetones y donativos que reunimos entre todos. Los recibimos juntos, con una oración y muchos abrazos. ¡Gracias por hacerlo posible!</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cds-entrega__portada"} -->
-<figure class="wp-block-image size-full cds-entrega__portada"><img src="<?php echo $cds_e( 'entrega-grupo.webp' ); ?>" alt="Los cinco voluntarios agachados delante y, detrás, los miembros del grupo de oración junto a la mesa llena de donaciones, frente al mural de la capilla"/><figcaption class="wp-element-caption">Voluntarios y miembros del grupo de oración con las donaciones.</figcaption></figure>
+<figure class="wp-block-image size-full cds-entrega__portada"><img src="<?php echo $cds_e( 'entrega-grupo.webp' ); ?>" alt="Los cinco voluntarios agachados delante y, detrás, los miembros del grupo de oración junto a la mesa llena de donaciones, frente al mural de la capilla"/><figcaption class="wp-element-caption">Miembros del grupo de oración con las donaciones.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -168,7 +168,7 @@ $cds_mas = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Dura 37 segundos y tiene sonido: la oración, la entrega y los abrazos.</p>
+<p>La oración, la entrega y los abrazos.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:video -->

@@ -120,7 +120,7 @@ $cds_fotos = array(
 
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:paragraph {"className":"cds-sobretitulo"} -->
-<p class="cds-sobretitulo">Sábado 28 de noviembre · Capilla Divino Niño</p>
+<p class="cds-sobretitulo">Viernes 27 de noviembre · Capilla Divino Niño</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
