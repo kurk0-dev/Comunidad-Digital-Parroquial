@@ -20,7 +20,7 @@ Falta, a mano en cada formulario: **Respuestas → ⋮ → Recibir notificacione
 ### Barra de la campaña conectada a las donaciones que llegan
 
 - El formulario de donación pregunta **cuánto** de cada producto: "Arroz (kilos)",
-  "Leche (tarros)", "Juguetes nuevos (juguetes)"… Solo acepta números enteros; lo que no
+  "Leche (tarros)", "Sal (kilos)"… Solo acepta números enteros; lo que no
   se trae se deja en blanco. Google Forms no puede mostrar una pregunta solo cuando se
   marca una casilla, por eso están todas a la vista.
 - En "Respuestas: Campaña de Navidad" hay una columna **¿Llegó?** con casillas. Cuando
@@ -37,7 +37,7 @@ Falta, a mano en cada formulario: **Respuestas → ⋮ → Recibir notificacione
 - La hoja de respuestas **nunca** se publica: tiene nombres y teléfonos.
 - La web vuelve a leer el CSV cada 5 minutos; Google lo publica cada pocos minutos. En total, una casilla marcada se ve en la web en unos 5 a 10 minutos.
 - **En la web** (Donaciones → Formulario de donación, atajo `[cds_donar]`) se marca lo que
-  se trae y recién ahí aparece "¿Cuántos kilos de arroz?", "¿Cuántos juguetes?"…; al
+  se trae y recién ahí aparece "¿Cuántos kilos de arroz?", "¿Cuántos kilos de sal?"…; al
   desmarcar, la pregunta se oculta y su número se borra. Envía al **mismo** formulario de
   Google, así que la hoja, "¿Llegó?" y la barra no cambian. Google Forms por sí solo no
   puede mostrar preguntas según casillas: el enlace directo al formulario sigue mostrando
@@ -166,3 +166,13 @@ son de ejemplo.
 
 Revisa dos veces que **"Recopilar direcciones de correo electrónico" esté en "No
 recopilar"**: es lo que hace que de verdad sea anónimo.
+
+## Cambiar un producto sin perder lo recibido (29/11/2026)
+
+Conservas → Latas de atún, Chocolate para taza → Avena (bolsas), Juguetes nuevos → Sal
+(kilos), Ropa de abrigo → Papel higiénico (rollos), Útiles de aseo → Agua (botellas).
+Se **renombraron** las preguntas (función `cambiarProductos()` de
+`formularios/campana-cantidades.gs`): el código `entry` no cambia, así que el formulario de la
+web sigue funcionando y lo ya marcado en "¿Llegó?" sigue sumando con el nombre nuevo. En la web
+se cambian los mismos nombres en `inc/donar.php` y en la lista por defecto de `inc/ajustes.php`.
+

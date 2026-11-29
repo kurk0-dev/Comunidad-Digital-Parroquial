@@ -3,7 +3,7 @@
  * Title: Página de Donaciones
  * Slug: cds/pagina-donaciones
  * Categories: cds-paginas
- * Description: Campaña de acopio de víveres y ropa con contador de avance, punto de entrega, registro de donación y QR.
+ * Description: Campaña de acopio de víveres con contador de avance, punto de entrega, registro de donación y QR.
  * Inserter: yes
  *
  * @package cds
@@ -46,7 +46,7 @@ $cds_mas = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Reunimos víveres y ropa para familias de bajos recursos de la comunidad. Aquí ves qué se necesita y cuánto falta para cada meta. <strong>Solo recibimos donaciones en especie: esta página nunca recibe ni pide dinero.</strong></p>
+<p>Reunimos víveres, agua y papel higiénico para familias de bajos recursos de la comunidad. Aquí ves qué se necesita y cuánto falta para cada meta. <strong>Solo recibimos donaciones en especie: esta página nunca recibe ni pide dinero.</strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:shortcode -->

@@ -41,12 +41,12 @@ function cds_donar_config() {
 			array( 'Menestras', '¿Cuántos kilos de menestras?', 'kilos', 'entry.513239771' ),
 			array( 'Fideos', '¿Cuántos kilos de fideos?', 'kilos', 'entry.429784270' ),
 			array( 'Leche', '¿Cuántos tarros de leche?', 'tarros', 'entry.989491035' ),
-			array( 'Conservas', '¿Cuántas latas de conserva?', 'latas', 'entry.660784818' ),
+			array( 'Latas de atún', '¿Cuántas latas de atún?', 'latas', 'entry.660784818' ),
 			array( 'Panetón', '¿Cuántos panetones?', 'panetones', 'entry.116573957' ),
-			array( 'Chocolate para taza', '¿Cuántas tabletas de chocolate?', 'tabletas', 'entry.722185669' ),
-			array( 'Juguetes nuevos', '¿Cuántos juguetes?', 'juguetes', 'entry.835302079' ),
-			array( 'Ropa de abrigo', '¿Cuántas prendas de abrigo?', 'prendas', 'entry.430377683' ),
-			array( 'Útiles de aseo', '¿Cuántos útiles de aseo?', 'unidades', 'entry.742999474' ),
+			array( 'Avena', '¿Cuántas bolsas de avena?', 'bolsas', 'entry.722185669' ),
+			array( 'Sal', '¿Cuántos kilos de sal?', 'kilos', 'entry.835302079' ),
+			array( 'Papel higiénico', '¿Cuántos rollos de papel higiénico?', 'rollos', 'entry.430377683' ),
+			array( 'Agua', '¿Cuántas botellas de agua?', 'botellas', 'entry.742999474' ),
 		),
 		'otro'      => 'entry.1471238944',
 		'cuando'    => array(
@@ -83,7 +83,7 @@ function cds_donar_html() {
 	$h .= '<input id="cds-donar-celular" name="' . esc_attr( $c['celular'] ) . '" type="tel" inputmode="numeric" required maxlength="13" autocomplete="tel-national" pattern=" *9[0-9]{2} ?[0-9]{3} ?[0-9]{3} *" aria-describedby="cds-donar-celular-ayuda" data-mensaje="Escriba su celular: son 9 números y empieza con 9. Por ejemplo: 987654321"></div>';
 
 	$h .= '<fieldset class="cds-donar__productos"><legend>¿Qué va a traer? <span aria-hidden="true">*</span></legend>';
-	$h .= '<p class="cds-donar__ayuda">Marque lo que va a traer y le preguntaremos cuánto. Los juguetes, por favor nuevos y sin envolver.</p>';
+	$h .= '<p class="cds-donar__ayuda">Marque lo que va a traer y le preguntaremos cuánto.</p>';
 	foreach ( $c['productos'] as $i => list( $nombre, $pregunta, $unidad, $entry ) ) {
 		$id  = 'cds-donar-p' . $i;
 		$h  .= '<div class="cds-donar__producto">';
