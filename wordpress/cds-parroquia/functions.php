@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CDS_VERSION', '1.10.3' );
+define( 'CDS_VERSION', '1.10.4' );
 
 /*
  * Módulos del tema, cada uno con una sola responsabilidad. El orden importa:

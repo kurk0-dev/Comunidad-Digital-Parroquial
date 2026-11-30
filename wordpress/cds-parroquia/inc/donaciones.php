@@ -136,6 +136,24 @@ function cds_conteo_real() {
 	return $conteo;
 }
 
+/**
+ * Metas de Ajustes: "Arroz | 30" por línea. Devuelve [nombre normalizado => meta].
+ */
+function cds_metas_web() {
+	$metas = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', cds_ajuste( 'metas' ) ) as $linea ) {
+		$p = array_map( 'trim', explode( '|', $linea ) );
+		if ( count( $p ) < 2 || '' === $p[0] ) {
+			continue;
+		}
+		$meta = cds_numero( $p[1] );
+		if ( null !== $meta && $meta > 0 ) {
+			$metas[ cds_nombre_producto( $p[0] ) ] = $meta;
+		}
+	}
+	return $metas;
+}
+
 /** "Latas de Atún " y "latas de atun" son el mismo producto. */
 function cds_nombre_producto( $nombre ) {
 	return strtolower( remove_accents( trim( (string) $nombre ) ) );
@@ -155,8 +173,12 @@ add_shortcode(
 
 		// El conteo hecho en la capilla manda sobre la hoja; el resto sigue igual.
 		$conteo = cds_conteo_real();
+		$metas  = cds_metas_web();
 		foreach ( $items as &$it ) {
 			$clave = cds_nombre_producto( $it['item'] );
+			if ( isset( $metas[ $clave ] ) ) {
+				$it['meta'] = $metas[ $clave ];
+			}
 			if ( isset( $conteo[ $clave ] ) ) {
 				$it['actual']  = $conteo[ $clave ][0];
 				$it['detalle'] = $conteo[ $clave ][1];

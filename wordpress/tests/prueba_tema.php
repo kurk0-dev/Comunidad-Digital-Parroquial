@@ -118,7 +118,7 @@ $cal = $A['cds_calendario']( array( 'hora' => '10:00', 'dia' => 'domingo' ) );
 comprobar( 'Calendario: evento con zona horaria de Lima', false !== strpos( $cal, 'calendar.google.com' ) && false !== strpos( $cal, 'America%2FLima' ) );
 comprobar( 'Calendario: hora mal escrita no genera botón', '' === $A['cds_calendario']( array( 'hora' => 'diez' ) ) );
 
-$GLOBALS['opciones'][ CDS_OPCION ] = array( 'conteo' => '', 'necesidades' => "Arroz | 50 | 32 | kg\nAceite | 30 | 30 | litros\nMal | abc | 1 | u\nCero | 0 | 1 | u" );
+$GLOBALS['opciones'][ CDS_OPCION ] = array( 'conteo' => '', 'metas' => '', 'necesidades' => "Arroz | 50 | 32 | kg\nAceite | 30 | 30 | litros\nMal | abc | 1 | u\nCero | 0 | 1 | u" );
 $don = $A['cds_donaciones']();
 comprobar( 'Donaciones: 64 % de arroz', false !== strpos( $don, 'aria-valuenow="64"' ) );
 comprobar( 'Donaciones: meta cumplida con texto (no solo color)', false !== strpos( $don, 'Meta cumplida' ) );
@@ -129,6 +129,10 @@ $don = $A['cds_donaciones']();
 comprobar( 'Donaciones: el conteo real manda sobre la lista (sin importar mayúsculas)', false !== strpos( $don, '4,85 / 50 kg' ) && false !== strpos( $don, 'aria-valuenow="10"' ) );
 comprobar( 'Donaciones: el detalle del conteo se muestra escapado', false !== strpos( $don, 'cds-campana__detalle">11 unidades' ) && false === strpos( $don, '<b>' ) );
 comprobar( 'Donaciones: lo que no está en el conteo no cambia', false !== strpos( $don, '30 / 30 litros' ) && 2 === substr_count( $don, '<li class="cds-campana' ) );
+$GLOBALS['opciones'][ CDS_OPCION ]['metas'] = "ARROZ | 10\nAceite | 0\nAceite | abc";
+$don = $A['cds_donaciones']();
+comprobar( 'Donaciones: la meta de Ajustes manda sobre la lista', false !== strpos( $don, '4,85 / 10 kg' ) && false !== strpos( $don, 'aria-valuenow="49"' ) );
+comprobar( 'Donaciones: metas en cero o con letras se ignoran', false !== strpos( $don, '30 / 30 litros' ) );
 
 $GLOBALS['opciones'][ CDS_OPCION ] = array( 'facebook' => 'https://www.facebook.com/grupo.divinonino/', 'instagram' => '' );
 $redes = $A['cds_redes']();
