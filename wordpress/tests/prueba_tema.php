@@ -118,12 +118,17 @@ $cal = $A['cds_calendario']( array( 'hora' => '10:00', 'dia' => 'domingo' ) );
 comprobar( 'Calendario: evento con zona horaria de Lima', false !== strpos( $cal, 'calendar.google.com' ) && false !== strpos( $cal, 'America%2FLima' ) );
 comprobar( 'Calendario: hora mal escrita no genera botón', '' === $A['cds_calendario']( array( 'hora' => 'diez' ) ) );
 
-$GLOBALS['opciones'][ CDS_OPCION ] = array( 'necesidades' => "Arroz | 50 | 32 | kg\nAceite | 30 | 30 | litros\nMal | abc | 1 | u\nCero | 0 | 1 | u" );
+$GLOBALS['opciones'][ CDS_OPCION ] = array( 'conteo' => '', 'necesidades' => "Arroz | 50 | 32 | kg\nAceite | 30 | 30 | litros\nMal | abc | 1 | u\nCero | 0 | 1 | u" );
 $don = $A['cds_donaciones']();
 comprobar( 'Donaciones: 64 % de arroz', false !== strpos( $don, 'aria-valuenow="64"' ) );
 comprobar( 'Donaciones: meta cumplida con texto (no solo color)', false !== strpos( $don, 'Meta cumplida' ) );
 comprobar( 'Donaciones: descarta filas inválidas y metas en cero', 2 === substr_count( $don, '<li class="cds-campana' ) );
 comprobar( 'Donaciones: lista sin confirmar lleva etiqueta', false !== strpos( $don, 'is-style-por-confirmar' ) );
+$GLOBALS['opciones'][ CDS_OPCION ]['conteo'] = "arroz | 4.85 | 11 unidades <b>\nNo existe | 9";
+$don = $A['cds_donaciones']();
+comprobar( 'Donaciones: el conteo real manda sobre la lista (sin importar mayúsculas)', false !== strpos( $don, '4,85 / 50 kg' ) && false !== strpos( $don, 'aria-valuenow="10"' ) );
+comprobar( 'Donaciones: el detalle del conteo se muestra escapado', false !== strpos( $don, 'cds-campana__detalle">11 unidades' ) && false === strpos( $don, '<b>' ) );
+comprobar( 'Donaciones: lo que no está en el conteo no cambia', false !== strpos( $don, '30 / 30 litros' ) && 2 === substr_count( $don, '<li class="cds-campana' ) );
 
 $GLOBALS['opciones'][ CDS_OPCION ] = array( 'facebook' => 'https://www.facebook.com/grupo.divinonino/', 'instagram' => '' );
 $redes = $A['cds_redes']();

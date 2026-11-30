@@ -116,6 +116,31 @@ function cds_necesidades_manual() {
 	return $items;
 }
 
+/**
+ * Conteo real de Ajustes: "Arroz | 12 | 16 unidades" por línea.
+ * Devuelve [nombre normalizado => [recibido, detalle]].
+ */
+function cds_conteo_real() {
+	$conteo = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', cds_ajuste( 'conteo' ) ) as $linea ) {
+		$p = array_map( 'trim', explode( '|', $linea ) );
+		if ( count( $p ) < 2 || '' === $p[0] ) {
+			continue;
+		}
+		$actual = cds_numero( $p[1] );
+		if ( null === $actual ) {
+			continue;
+		}
+		$conteo[ cds_nombre_producto( $p[0] ) ] = array( $actual, mb_substr( sanitize_text_field( $p[2] ?? '' ), 0, 40 ) );
+	}
+	return $conteo;
+}
+
+/** "Latas de Atún " y "latas de atun" son el mismo producto. */
+function cds_nombre_producto( $nombre ) {
+	return strtolower( remove_accents( trim( (string) $nombre ) ) );
+}
+
 add_shortcode(
 	'cds_donaciones',
 	static function () {
@@ -128,8 +153,19 @@ add_shortcode(
 			return '<p>No hay campañas abiertas en este momento.</p>';
 		}
 
+		// El conteo hecho en la capilla manda sobre la hoja; el resto sigue igual.
+		$conteo = cds_conteo_real();
+		foreach ( $items as &$it ) {
+			$clave = cds_nombre_producto( $it['item'] );
+			if ( isset( $conteo[ $clave ] ) ) {
+				$it['actual']  = $conteo[ $clave ][0];
+				$it['detalle'] = $conteo[ $clave ][1];
+			}
+		}
+		unset( $it );
+
 		$numero = static function ( $n ) {
-			return rtrim( rtrim( number_format( $n, 1, ',', '' ), '0' ), ',' );
+			return rtrim( rtrim( number_format( $n, 2, ',', '' ), '0' ), ',' );
 		};
 
 		$html = '<ul class="cds-campanas">';
@@ -141,7 +177,11 @@ add_shortcode(
 
 			$html .= '<li class="cds-campana' . ( $completa ? ' cds-campana--completa' : '' ) . '">';
 			$html .= '<div class="cds-campana__cabecera"><h3 class="cds-campana__item">' . esc_html( $it['item'] ) . '</h3>';
-			$html .= '<span class="cds-campana__cifra">' . esc_html( $cifra ) . '</span></div>';
+			$html .= '<span class="cds-campana__cifra">' . esc_html( $cifra );
+			if ( ! empty( $it['detalle'] ) ) {
+				$html .= '<small class="cds-campana__detalle">' . esc_html( $it['detalle'] ) . '</small>';
+			}
+			$html .= '</span></div>';
 			$html .= '<div class="cds-campana__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( $pct ) . '" aria-label="' . esc_attr( 'Avance de ' . $it['item'] . ': ' . $cifra . ', ' . $pct . ' por ciento' ) . '">';
 			$html .= '<div class="cds-campana__relleno" style="width:' . esc_attr( $pct ) . '%"></div></div>';
 			$html .= '<div class="cds-campana__pie"><span>' . esc_html( $pct . '% completado' ) . '</span>';

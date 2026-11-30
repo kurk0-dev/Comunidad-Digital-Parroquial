@@ -3,7 +3,7 @@ Theme Name: Comunidad Digital y Solidaria
 Theme URI: https://github.com/kurk0-dev/Comunidad-Digital-Parroquial
 Author: Grupo 3 — Universidad de Lima
 Description: Tema de bloques del Grupo de Oración Divino Niño Jesús (Renovación Carismática Católica, Diócesis de Chosica, Zona 3), que se reúne en la Capilla Divino Niño. Pensado para que el grupo actualice la web solo: todo se edita desde el editor de WordPress. Incluye bot de preguntas frecuentes, contador de donaciones conectado a Google Sheets, mapa, códigos QR y galerías en carrusel. Sin plugins obligatorios.
-Version: 1.10.2
+Version: 1.10.3
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 8.0
@@ -330,7 +330,8 @@ body {
 }
 .cds-campana__cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin-bottom: .8rem; }
 .cds-campana__item { font-weight: 700; font-size: 1.1rem; margin: 0; color: var(--wp--preset--color--primario); }
-.cds-campana__cifra { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--wp--preset--color--acento-texto); white-space: nowrap; }
+.cds-campana__cifra { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--wp--preset--color--acento-texto); white-space: nowrap; text-align: right; }
+.cds-campana__detalle { display: block; font-size: .8rem; font-weight: 400; color: var(--wp--preset--color--texto-suave); }
 .cds-campana__barra { height: 14px; border-radius: 999px; background: var(--wp--preset--color--fondo); border: 1px solid var(--wp--preset--color--borde); overflow: hidden; }
 .cds-campana__relleno { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--wp--preset--color--primario), var(--wp--preset--color--boton)); }
 .cds-campana--completa .cds-campana__relleno { background: #2F6229; }

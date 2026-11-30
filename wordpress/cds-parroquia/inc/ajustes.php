@@ -35,6 +35,7 @@ function cds_ajustes_por_defecto() {
 		'csv_donaciones'         => 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQcMX6-GG_eU9B0hpL6Jt0MCcqVrutV5ol-nOF2dgcVGjj3goSOWM2KpAwqvaJTob5LdBVXtaEz1TcO/pub?gid=0&single=true&output=csv',
 		'necesidades'            => "Arroz | 100 | 0 | kilos\nAzúcar | 50 | 0 | kilos\nAceite | 50 | 0 | litros\nMenestras | 50 | 0 | kilos\nFideos | 50 | 0 | kilos\nLeche | 60 | 0 | tarros\nLatas de atún | 60 | 0 | latas\nPanetón | 40 | 0 | unidades\nAvena | 40 | 0 | bolsas\nSal | 40 | 0 | kilos\nPapel higiénico | 40 | 0 | rollos\nAgua | 40 | 0 | botellas",
 		'necesidades_confirmadas' => '',
+		'conteo'                 => "Arroz | 12 | 16 unidades\nAceite | 8.1 | 9 unidades\nLatas de atún | 14 | 1,96 kg\nAvena | 6 | 850 g\nFideos | 4.85 | 11 unidades\nLeche | 12 | 4,6 kg\nPapel higiénico | 48\nMenestras | 5.6 | 14 unidades",
 		'privacidad'             => 'Tus datos solo los ve el equipo del grupo, se usan únicamente para responderte y no se comparten con nadie (Ley N.° 29733).',
 		'bot_fallback'           => 'No estoy seguro de cómo responder eso. Si quieres, escríbenos por WhatsApp o desde la página Contacto.',
 	);
@@ -94,6 +95,7 @@ function cds_sanear_ajustes( $entrada ) {
 
 	$salida['necesidades']             = sanitize_textarea_field( $entrada['necesidades'] ?? '' );
 	$salida['necesidades_confirmadas'] = empty( $entrada['necesidades_confirmadas'] ) ? '' : '1';
+	$salida['conteo']                  = sanitize_textarea_field( $entrada['conteo'] ?? '' );
 	$salida['privacidad']              = sanitize_text_field( $entrada['privacidad'] ?? '' );
 	$salida['bot_fallback']            = sanitize_text_field( $entrada['bot_fallback'] ?? '' );
 
@@ -179,6 +181,7 @@ function cds_pagina_ajustes() {
 	cds_campo( 'form_donacion', 'Formulario para registrar una donación', 'Este formulario NO es anónimo: se pide nombre y teléfono para coordinar la entrega.', 'url' );
 	cds_campo( 'csv_donaciones', 'Hoja de avance publicada como CSV', 'Opcional. Si la llenas, el contador se actualiza solo desde Google Sheets (pestaña "Avance": item, meta, unidad, actual).', 'url' );
 	cds_campo( 'necesidades', 'Lista de necesidades (si no hay hoja)', 'Una por línea: producto | meta | recibido | unidad. Ejemplo: Arroz | 50 | 32 | kg', 'textarea' );
+	cds_campo( 'conteo', 'Conteo real (manda sobre la hoja)', 'Lo que el equipo contó en la capilla. Una por línea: producto | recibido | detalle (opcional). El nombre debe ser igual al de la lista. Estos números se muestran siempre, aunque la hoja diga otra cosa; los productos que no estén aquí siguen saliendo de la hoja. Ejemplo: Arroz | 12 | 16 unidades', 'textarea' );
 	cds_campo( 'necesidades_confirmadas', 'Lista confirmada por pastoral social', 'Mientras no esté marcada, la página muestra la etiqueta "Ejemplo / Por confirmar".', 'checkbox' );
 	echo '</table>';
 
