@@ -17,13 +17,58 @@
 var FORM_ID = '10TIQ4HZs80oyacAgaHpoq2-7I5umzvWoyEBA4WuW-ZQ';
 var PUBLICO_ID = '1Etjbyv-KlXfLrg4m_fEYmxH6yMNUCX9VzA9mOeKn0vU';
 
-// [nombre en la web, meta (de ejemplo), unidad]
+// [nombre en la web, meta, unidad] (metas bajadas el 29/11/2026)
 var PRODUCTOS = [
-  ['Arroz', 100, 'kilos'], ['Azúcar', 50, 'kilos'], ['Aceite', 50, 'litros'],
-  ['Menestras', 50, 'kilos'], ['Fideos', 50, 'kilos'], ['Leche', 60, 'tarros'],
-  ['Latas de atún', 60, 'latas'], ['Panetón', 40, 'unidades'], ['Avena', 40, 'bolsas'],
-  ['Sal', 40, 'kilos'], ['Papel higiénico', 40, 'rollos'], ['Agua', 40, 'botellas']
+  ['Arroz', 30, 'kilos'], ['Azúcar', 30, 'kilos'], ['Aceite', 20, 'litros'],
+  ['Menestras', 15, 'kilos'], ['Fideos', 15, 'kilos'], ['Leche', 30, 'tarros'],
+  ['Latas de atún', 30, 'latas'], ['Panetón', 20, 'unidades'], ['Avena', 15, 'bolsas'],
+  ['Sal', 25, 'kilos'], ['Papel higiénico', 40, 'rollos'], ['Agua', 30, 'botellas']
 ];
+
+// 29/11/2026: la hoja se dejó igual que la web (cuaderno del conteo en la capilla).
+// No se cambió lo que anotó cada donante: ajustarAlConteo() agrega UNA fila
+// "Ajuste: conteo en la capilla" con la diferencia, marcada como llegada, y pone
+// las metas de PRODUCTOS en la pestaña Avance. Si ya cuadra, no agrega nada.
+var CONTEO = { 'Arroz': 12, 'Aceite': 8.1, 'Latas de atún': 14, 'Avena': 6, 'Fideos': 4.85,
+  'Leche': 12, 'Papel higiénico': 48, 'Menestras': 5.6 };
+
+function ajustarAlConteo() {
+  var METAS = {};
+  PRODUCTOS.forEach(function (p) { METAS[p[0]] = p[1]; });
+  var form = FormApp.openById(FORM_ID);
+  var libro = SpreadsheetApp.openById(form.getDestinationId());
+  var resp = libro.getSheets().filter(function (h) { return h.getFormUrl(); })[0];
+  var avance = libro.getSheetByName('Avance');
+  SpreadsheetApp.flush();
+  var filas = avance.getRange(2, 1, avance.getLastRow() - 1, 5).getValues();
+  var cab = resp.getRange(1, 1, 1, resp.getLastColumn()).getValues()[0];
+  var fila = cab.map(function () { return ''; });
+  var cambios = 0;
+  filas.forEach(function (f, i) {
+    var item = f[0];
+    if (METAS[item] !== undefined && f[1] !== METAS[item]) avance.getRange(i + 2, 2).setValue(METAS[item]);
+    if (CONTEO[item] === undefined) return;
+    var col = cab.indexOf(f[4]);
+    var diferencia = Math.round((CONTEO[item] - Number(f[3])) * 100) / 100;
+    Logger.log(item + ': hoja ' + f[3] + ' -> conteo ' + CONTEO[item] + ' (ajuste ' + diferencia + ')');
+    if (col < 0) throw new Error('No encuentro la columna ' + f[4]);
+    if (diferencia !== 0) { fila[col] = diferencia; cambios++; }
+  });
+  if (cambios) {
+    var cNombre = cab.findIndex(function (t) { return /nombre/i.test(t); });
+    var cOtro = cab.indexOf(TITULO_OTRO);
+    var cLlego = cab.indexOf('¿Llegó?');
+    if (cLlego < 0) throw new Error('No encuentro la columna ¿Llegó?');
+    fila[0] = new Date();
+    if (cNombre >= 0) fila[cNombre] = 'Ajuste: conteo en la capilla';
+    if (cOtro >= 0) fila[cOtro] = 'Ajuste para que el total sea igual al cuaderno del conteo (29/11/2026). No es una donación.';
+    fila[cLlego] = true;
+    resp.appendRow(fila);
+    resp.getRange(resp.getLastRow(), cLlego + 1).insertCheckboxes().setValue(true);
+  }
+  SpreadsheetApp.flush();
+  Logger.log('AVANCE: ' + JSON.stringify(avance.getRange(1, 1, filas.length + 1, 4).getDisplayValues()));
+}
 
 // 29/11/2026: cambio de 5 productos SIN perder lo ya recibido. Se renombran las
 // preguntas (no se borran): el formulario de la web sigue enviando al mismo
